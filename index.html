@@ -401,6 +401,87 @@
       0%, 100% { opacity: 1; }
       50% { opacity: 0.3; }
     }
+
+    .power-btn {
+      position: relative;
+      overflow: hidden;
+      display: block;
+      width: 100%;
+      padding: 13px 16px;
+      background: rgba(230, 41, 59, 0.08);
+      color: #eef3f8;
+      border: 1px solid rgba(230, 41, 59, 0.65);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.1s ease, color 0.25s ease;
+      animation: powerPulse 2.4s ease-in-out infinite;
+    }
+
+    /* 左から右へ走る光沢（クリック誘導） */
+    .power-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.16),
+        transparent
+      );
+      transform: skewX(-20deg);
+      animation: btnShimmer 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .power-btn:hover {
+      background: rgba(230, 41, 59, 0.22);
+      border-color: var(--flare-red);
+      color: #fff;
+      box-shadow: 0 0 22px var(--flare-glow);
+    }
+
+    .power-btn:active {
+      transform: scale(0.985);
+    }
+
+    .power-btn:disabled {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--muted);
+      box-shadow: none;
+      cursor: default;
+      animation: none;
+    }
+
+    .power-btn:disabled::before {
+      display: none;
+    }
+
+    @keyframes powerPulse {
+      0%, 100% {
+        box-shadow: 0 0 6px rgba(230, 41, 59, 0.2);
+        border-color: rgba(230, 41, 59, 0.5);
+      }
+      50% {
+        box-shadow: 0 0 18px rgba(230, 41, 59, 0.55);
+        border-color: var(--flare-red);
+      }
+    }
+
+    @keyframes btnShimmer {
+      0%, 55% {
+        left: -100%;
+      }
+      100% {
+        left: 160%;
+      }
+    }
   </style>
 </head>
 <body>
